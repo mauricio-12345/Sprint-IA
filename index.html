@@ -1,0 +1,335 @@
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="CV de Emmanuel Ponce — Analista de Sistemas y Mesa de Ayuda" />
+    <title>CV — Emmanuel Ponce</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #0f172a;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --accent: #111827;
+        }
+
+        /* Reset y tipografía */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            line-height: 1.5;
+            font-size: 15px;
+            background: var(--bg); 
+            color: var(--text);
+        }
+
+        .page { max-width: 960px; margin: 0 auto; padding: 48px 28px; }
+
+        /* Header */
+        .header { border-bottom: 2px solid var(--accent); padding-bottom: 15px; margin-bottom: 25px; }
+        .name { font-size: 38px; font-weight: 800; letter-spacing: -0.5px; line-height: 1; }
+        /* Título del CV actualizado */
+        .subtitle { margin-top: 4px; color: var(--muted); font-weight: 500; font-size: 18px; }
+        .contact { margin-top: 10px; color: var(--muted); font-size: 15px; display: flex; flex-wrap: wrap; gap: 16px; }
+        .contact a { color: var(--muted); text-decoration: none; }
+        .contact .sep { opacity: .45; }
+
+        /* Layout */
+        .grid { display: grid; grid-template-columns: 300px 1fr; gap: 40px; }
+
+        /* Sections */
+        .section { margin-bottom: 25px; }
+        .section-title { 
+            font-size: 14px; 
+            text-transform: uppercase; 
+            letter-spacing: 0.16em; 
+            color: var(--accent); 
+            margin-bottom: 12px; 
+            font-weight: 700; 
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 4px;
+        }
+        .muted { color: var(--muted); font-size: 14px;}
+        .hr { height: 1px; background: var(--border); margin: 18px 0; }
+
+        /* Lists y Data */
+        .list { list-style: none; display: grid; gap: 6px; }
+        .kv { display: grid; grid-template-columns: 110px 1fr; gap: 10px; font-size: 14px; padding: 4px 0; border-bottom: none; }
+        .kv .k { color: var(--muted); font-weight: 600; }
+        .kv .v { color: var(--text); }
+
+        /* Chips / Skills */
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .chip { display: inline-block; padding: 5px 9px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; color: var(--accent); background: #f8f8f8; font-weight: 600; }
+        .skill { margin-bottom: 18px; }
+        .skill h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--accent); }
+        .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+        /* Experience */
+        .job { padding: 10px 0; border-bottom: 1px solid var(--border); }
+        .job:last-child { border-bottom: none; }
+        .job-head { display: flex; justify-content: space-between; gap: 15px; align-items: flex-start; margin-bottom: 4px; }
+        .job h3 { font-size: 17px; font-weight: 700; line-height: 1.2; }
+        .job .meta { color: var(--muted); font-size: 14px; margin-top: 2px; font-style: italic; }
+        .job .when { font-size: 13px; color: var(--text); font-weight: 600; white-space: nowrap; line-height: 1.2;}
+        .bullets { margin-top: 8px; margin-left: 20px; list-style-type: disc; display: grid; gap: 4px; font-size: 15px; color: #1f2937; }
+        .bullets div { list-style: inherit; }
+
+        /* Education */
+        .edu { padding: 8px 0; border-bottom: 1px solid var(--border); }
+        .edu:last-child { border-bottom: none; }
+        .edu h4 { font-size: 16px; font-weight: 700; }
+        .edu .meta { color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+        /* Botón de Impresión */
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            background-color: var(--accent);
+            color: white;
+            transition: background-color 0.2s;
+            z-index: 100;
+        }
+
+        .print-button:hover {
+            background-color: #0c121d;
+        }
+
+        /* Ocultar el botón al imprimir */
+        @media print {
+            .page { padding: 0 12mm; }
+            .header { margin-bottom: 16px; padding-bottom: 12px; }
+            .grid { gap: 20px; }
+            .print-button {
+                display: none;
+            }
+        }
+
+        @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">Imprimir CV</button>
+
+    <div class="page">
+        <header class="header">
+            <h1 class="name">Emmanuel Ponce</h1>
+            <div class="subtitle">Analista de Sistemas e Infraestructura TI · Mesa de Ayuda</div>
+            <div class="contact">
+                <a href="mailto:ing.emmanuel.ponce@icloud.com">ing.emmanuel.ponce@icloud.com</a>
+                <span class="sep">•</span>
+                <span>+591 76823858</span>
+                <span class="sep">•</span>
+                <span>Santa Cruz de la Sierra, Bolivia</span>
+            </div>
+        </header>
+
+        <div class="grid">
+            <aside class="sidebar">
+                <section class="section">
+                    <h2 class="section-title">Perfil</h2>
+                    <div class="muted">
+                        Cuento con una combinación de experiencia en desarrollo <strong>Full Stack</strong>, análisis de sistemas <strong>ERP (SAP B1, Orange)</strong>, gestión de <strong>infraestructura TI</strong> y soporte técnico. Enfocado en la <strong>implementación de ETL</strong> para la calidad de datos y la <strong>optimización de sistemas empresariales</strong> (ViCom), buscando eficiencia operativa y escalabilidad.
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Habilidades Técnicas</h2>
+
+                    <div class="skill">
+                        <h4>Soporte / Infraestructura (Avanzado)</h4>
+                        <div class="chips">
+                            <span class="chip">Diagnóstico y Mantenimiento</span>
+                            <span class="chip">Redes / VPN</span>
+                            <span class="chip">Virtualización</span>
+                            <span class="chip">Docker (Operativo)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill">
+                        <h4>Sistemas Empresariales (Avanzado)</h4>
+                        <div class="chips">
+                            <span class="chip">SAP Business One (B1)</span>
+                            <span class="chip">ERP Orange</span>
+                            <span class="chip">Sistema ViCom</span>
+                            <span class="chip">Análisis Funcional</span>
+                        </div>
+                    </div>
+
+                    <div class="skill">
+                        <h4>Bases de Datos (Medio - Avanzado)</h4>
+                        <div class="chips">
+                            <span class="chip">SQL Server</span>
+                            <span class="chip">PostgreSQL</span>
+                            <span class="chip">Modelado</span>
+                            <span class="chip">Consultas complejas</span>
+                        </div>
+                    </div>
+
+                    <div class="skill">
+                        <h4>Automatización / Data (Avanzado)</h4>
+                        <div class="chips">
+                            <span class="chip">Implementación ETL</span>
+                            <span class="chip">Power BI</span>
+                            <span class="chip">Power Query</span>
+                            <span class="chip">Power Pivot</span>
+                            <span class="chip">Transformación de Datos</span>
+                        </div>
+                    </div>
+
+                    <div class="skill">
+                        <h4>Desarrollo Frontend / Backend (Medio)</h4>
+                        <div class="chips">
+                            <span class="chip">C# / .NET</span>
+                            <span class="chip">Node.js</span>
+                            <span class="chip">JavaScript/HTML/CSS</span>
+                            <span class="chip">Arquitecturas modulares</span>
+                            <span class="chip">Blazor WASM</span>
+                            <span class="chip">.NET Core 9</span>
+                        </div>
+                    </div>
+
+                    <div class="skill">
+                        <h4>Metodologías (Avanzado)</h4>
+                        <div class="chips">
+                            <span class="chip">Gestión de Incidentes</span>
+                            <span class="chip">Trazabilidad</span>
+                            <span class="chip">Documentación técnica</span>
+                            <span class="chip">Seguridad en Implementación</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Datos Adicionales</h2>
+                    <div class="kv"><div class="k">Estado civil</div><div class="v">Soltero</div></div>
+                    <div class="kv"><div class="k">Licencia</div><div class="v">Particular (P)</div></div>
+                    <div class="kv"><div class="k">Pretensión Salarial</div><div class="v">Bs. 5.155</div></div>
+                    <div class="kv"><div class="k">Disponibilidad</div><div class="v">Tiempo completo</div></div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Idiomas</h2>
+                    <div class="kv"><div class="k">Español</div><div class="v">Nativo</div></div>
+                    <div class="kv"><div class="k">Inglés</div><div class="v">Oral: Medio · Escrito: Avanzado</div></div>
+                </section>
+            </aside>
+
+            <main class="main">
+                <section class="section">
+                    <h2 class="section-title">Experiencia Profesional</h2>
+
+                    <article class="job">
+                        <div class="job-head">
+                            <div>
+                                <h3>Analista de Tecnología y Servicios</h3>
+                                <div class="meta">Urubo Village — Santa Cruz de la Sierra</div>
+                            </div>
+                            <div class="when">Oct 2025 — Presente</div>
+                        </div>
+                        <ul class="bullets">
+                            <li>Lideré el análisis, desarrollo y soporte del sistema empresarial <strong>ViCom</strong>, asegurando su correcta operatividad y evolución.</li>
+                            <li>Responsable de la administración y mantenimiento de bases de datos <strong>SQL Server y PostgreSQL</strong>, incluyendo la optimización de consultas y la generación de reportes gerenciales.</li>
+                            <li>Implementación de procesos <strong>ETL</strong> para la limpieza y transformación de datos, mejorando la calidad de la información para el análisis con Power BI.</li>
+                            <li>Gestión y soporte funcional y técnico de módulos de <strong>SAP Business One (SAP B1)</strong> y <strong>ERP Orange</strong>, resolviendo incidencias críticas y mejorando flujos de trabajo.</li>
+                            <li>Monitoreo constante de la <strong>infraestructura crítica</strong> (servidores, entornos Docker, red) para garantizar la continuidad operativa.</li>
+                        </ul>
+                    </article>
+
+                    <article class="job">
+                        <div class="job-head">
+                            <div>
+                                <h3>Mesa de Ayuda y Soporte de Infraestructura TI</h3>
+                                <div class="meta">Algortimos srl (Proyecto Embol S.A.) — Santa Cruz de la Sierra</div>
+                            </div>
+                            <div class="when">Sep 2024 — Presente</div>
+                        </div>
+                        <ul class="bullets">
+                            <li>Mesa de Ayuda y Gestión de Incidentes: Punto de contacto central para usuarios, priorizando la resolución de fallas de software/hardware y asegurando la <strong>trazabilidad</strong> completa de cada solicitud (End-to-End).</li>
+                            <li>Desarrollo integral del sistema corporativo de gestión de activos Titan, un proyecto de misión crítica para <strong>Embol S.A.</strong>. El sistema fue construido utilizando <strong>Blazor WASM</strong> (Frontend) y <strong>.NET Core 9</strong> (Backend).</li>
+                            <li>Gestión y resolución de incidencias en servidores físicos y virtuales con enfoque en <strong>continuidad operativa</strong>.</li>
+                            <li>Monitoreo de <strong>infraestructura crítica</strong> (servicios distribuidos, entornos Docker).</li>
+                            <li><strong>Automatización de tareas repetitivas</strong> con herramientas gratuitas para reducir tiempos de respuesta.</li>
+                        </ul>
+                    </article>
+
+                    <article class="job">
+                        <div class="job-head">
+                            <div>
+                                <h3>HelpDesk Support</h3>
+                                <div class="meta">SOLINTEC S.R.L. Soluciones Integrales de Tecnología — Santa Cruz de la Sierra</div>
+                            </div>
+                            <div class="when">Ene 2024 — Sep 2024</div>
+                        </div>
+                        <ul class="bullets">
+                            <li>Resolución eficiente de incidencias de hardware, software y redes.</li>
+                            <li>Soporte presencial y remoto a usuarios internos.</li>
+                            <li>Instalación, configuración y mantenimiento preventivo de equipos.</li>
+                            <li>Gestión de tickets y capacitación básica a usuarios finales.</li>
+                        </ul>
+                    </article>
+
+                    <article class="job">
+                        <div class="job-head">
+                            <div>
+                                <h3>Encargado de Tecnologías de la Información y Calidad de Transmisión</h3>
+                                <div class="meta">CIFEPAV Consulting Group — Santa Cruz de la Sierra</div>
+                            </div>
+                            <div class="when">Ene 2019 — Nov 2023</div>
+                        </div>
+                        <ul class="bullets">
+                            <li>Implementación y soporte de soluciones técnicas en proyectos audiovisuales y digitales.</li>
+                            <li>Coordinación con equipos multiárea para entregas dentro de estándares y plazos.</li>
+                            <li>Soporte en desarrollo de sistemas internos y mejora operativa.</li>
+                        </ul>
+                    </article>
+
+                    <article class="job">
+                        <div class="job-head">
+                            <div>
+                                <h3>Técnico en Sistemas y Redes / Seguridad Electrónica</h3>
+                                <div class="meta">RODAT — Santa Cruz de la Sierra</div>
+                            </div>
+                            <div class="when">Ago 2016 — Ago 2018</div>
+                        </div>
+                        <ul class="bullets">
+                            <li>Instalación y mantenimiento de CCTV, alarmas y soluciones electrónicas.</li>
+                            <li>Configuración de redes entre sucursales (equipamiento Ubiquiti).</li>
+                            <li>Provisión de soporte técnico de primer nivel y formación a usuarios finales.</li>
+                        </ul>
+                    </article>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Formación Académica</h2>
+
+                    <div class="edu">
+                        <h4>Especialización en Data Analytics (Programa conjunto)</h4>
+                        <div class="meta">Universidad Privada Peruano Alemana / San Ignacio University / NAO x Tecmilenio (NETZUM) Ene 2024 Dic 2024</div>
+                    </div>
+
+                    <div class="edu">
+                        <h4>Ingeniería de Sistemas (Licenciatura) Presente</h4>
+                        <div class="meta">Universidad Privada Domingo Savio Ene 2021 Presente</div>
+                    </div>
+
+                    <div class="edu">
+                        <h4>Técnico Superior en Sistemas</h4>
+                        <div class="meta">Universidad Privada Domingo Savio Dic 2013 Dic 2016</div>
+                    </div>
+
+                    <div class="edu">
+                        <h4>Bachiller en Humanidades</h4>
+                        <div class="meta">Sagrado Corazón de Jesús Feb 2001 Dic 2013 Yacuiba</div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
